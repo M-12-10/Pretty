@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -26,6 +27,11 @@
       0%   { background-position: 0% 50%; }
       50%  { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
+    }
+
+    svg {
+      max-width: 100%;
+      height: auto;
     }
 
     /* ── Floating icon particles ── */
@@ -52,21 +58,26 @@
       flex-direction: column;
       align-items: center;
       gap: 8px;
+      width: 100%;
     }
 
     .static-line {
-      font-size: clamp(1.05rem, 3.8vw, 2.1rem);
+      font-size: clamp(1rem, 3.5vw, 2.1rem);
       color: white;
       text-shadow: 2px 2px 0 #c0227a, 4px 4px 0 rgba(0,0,0,0.1);
-      letter-spacing: 4px;
+      letter-spacing: 2px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
+      justify-content: center;
       gap: 10px;
+      width: 100%;
+      padding: 0 10px;
     }
     .static-line i { font-size: 0.82em; opacity: 0.9; }
 
     #adj-text {
-      font-size: clamp(2.6rem, 11vw, 6.8rem);
+      font-size: clamp(2rem, 10vw, 6.8rem);
       color: #FF1493;
       text-shadow:
         3px 3px 0 white,
@@ -79,6 +90,10 @@
       justify-content: center;
       padding: 0 8px;
       text-align: center;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      width: 100%;
+      max-width: 95vw;
     }
     #adj-text .init-icon { font-size: 0.55em; color: #FF69B4; opacity: 0.75; }
     #adj-text.pop { animation: adjPop 0.115s ease-out; }
@@ -116,6 +131,7 @@
       text-align: center;
       animation: cardIn 0.95s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     }
+    
     #final-card::-webkit-scrollbar       { width: 6px; }
     #final-card::-webkit-scrollbar-track { background: #FFE4F0; border-radius: 4px; }
     #final-card::-webkit-scrollbar-thumb { background: #FF69B4; border-radius: 4px; }
@@ -126,10 +142,11 @@
     }
 
     .card-title {
-      font-size: clamp(1.8rem, 5vw, 3.4rem);
+      font-size: clamp(1.4rem, 5vw, 3.4rem);
       color: #FF1493;
       text-shadow: 2px 2px 0 #FFB6D9;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       gap: 12px;
@@ -137,7 +154,7 @@
     .card-title i { font-size: 0.75em; }
 
     .card-subtitle {
-      font-size: clamp(0.9rem, 2.5vw, 1.35rem);
+      font-size: clamp(0.85rem, 2.5vw, 1.35rem);
       color: #FF69B4;
       letter-spacing: 2px;
       font-family: 'Nunito', sans-serif;
@@ -145,6 +162,7 @@
       margin-top: 6px;
       margin-bottom: 20px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       gap: 10px;
@@ -163,16 +181,16 @@
     #tag-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       justify-content: center;
     }
 
     .tag {
       background: linear-gradient(135deg, #FF85C2 0%, #FF1493 100%);
       color: white;
-      padding: 8px 18px;
+      padding: 8px 16px;
       border-radius: 50px;
-      font-size: clamp(0.68rem, 1.8vw, 0.92rem);
+      font-size: clamp(0.7rem, 2vw, 0.95rem);
       letter-spacing: 1px;
       box-shadow: 0 4px 14px rgba(255,20,147,0.3);
       animation: tagIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
@@ -190,9 +208,10 @@
 
     .card-footer {
       margin-top: 24px;
-      font-size: clamp(0.9rem, 2.3vw, 1.2rem);
+      font-size: clamp(0.85rem, 2.3vw, 1.2rem);
       color: #FF69B4;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       gap: 10px;
@@ -202,19 +221,22 @@
     .replay-btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
       margin-top: 20px;
       background: linear-gradient(135deg, #FF69B4, #FF1493);
       color: white;
       border: none;
-      padding: 12px 36px;
+      padding: 12px 28px;
       border-radius: 50px;
       font-family: 'Fredoka One', cursive;
-      font-size: 1.1rem;
+      font-size: clamp(0.9rem, 2.5vw, 1.1rem);
       letter-spacing: 2px;
       cursor: pointer;
       box-shadow: 0 6px 24px rgba(255,20,147,0.4);
       transition: transform 0.15s ease, box-shadow 0.15s ease;
+      width: auto;
+      max-width: 100%;
     }
     .replay-btn:hover  { transform: translateY(-3px) scale(1.05); box-shadow: 0 12px 32px rgba(255,20,147,0.55); }
     .replay-btn:active { transform: translateY(0) scale(0.97); }
@@ -234,7 +256,6 @@
 </head>
 <body>
 
-<!-- ═══════════ SLIDESHOW ═══════════ -->
 <div id="slideshow">
 
   <svg width="128" height="122" viewBox="0 0 120 115" xmlns="http://www.w3.org/2000/svg"
@@ -262,16 +283,15 @@
   </svg>
 
   <div class="static-line">
-    <i class="fas fa-star"></i> YOU ARE THE MOST <i class="fas fa-star"></i>
+    <i class="fa-solid fa-star"></i> YOU ARE THE MOST <i class="fa-solid fa-star"></i>
   </div>
-  <div id="adj-text"><i class="fas fa-heart init-icon"></i></div>
+  <div id="adj-text"><i class="fa-solid fa-heart init-icon"></i></div>
   <div id="counter"></div>
   <div class="static-line">
-    GIRL IN THE WHOLE WIDE WORLD <i class="fas fa-heart"></i>
+    GIRL IN THE WHOLE WIDE WORLD <i class="fa-solid fa-heart"></i>
   </div>
 </div>
 
-<!-- ═══════════ FINAL CARD ═══════════ -->
 <div id="final-card">
 
   <svg width="96" height="92" viewBox="0 0 120 115" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:16px">
@@ -298,19 +318,19 @@
   </svg>
 
   <div class="card-title">
-    <i class="fas fa-crown"></i> YOU ARE THE MOST... <i class="fas fa-crown"></i>
+    <i class="fa-solid fa-crown"></i> YOU ARE THE MOST... <i class="fa-solid fa-crown"></i>
   </div>
   <div class="card-subtitle">
-    <i class="fas fa-star"></i> GIRL IN THE WHOLE WIDE WORLD <i class="fas fa-star"></i>
+    <i class="fa-solid fa-star"></i> GIRL IN THE WHOLE WIDE WORLD <i class="fa-solid fa-star"></i>
   </div>
   <div class="divider"></div>
   <div id="tag-grid"></div>
   <div class="divider" style="margin-top:26px"></div>
   <div class="card-footer">
-    <i class="fas fa-heart"></i> Every. Single. One. All of these are you. <i class="fas fa-heart"></i>
+    <i class="fa-solid fa-heart"></i> Every. Single. One. All of these are you. <i class="fa-solid fa-heart"></i>
   </div>
   <button class="replay-btn" onclick="replay()">
-    <i class="fas fa-rotate-right"></i> WATCH AGAIN <i class="fas fa-rotate-right"></i>
+    <i class="fa-solid fa-rotate-right"></i> WATCH AGAIN <i class="fa-solid fa-rotate-right"></i>
   </button>
 </div>
 
@@ -331,13 +351,14 @@
     "PERFECT",      "ICONIC"
   ];
 
-  /* ── Floating icon particles ── */
+  /* ── Floating icon particles (Updated to standard FontAwesome 6 classes) ── */
   const iconClasses = [
-    'fas fa-heart', 'fas fa-star',     'fas fa-crown',    'fas fa-gem',
-    'fas fa-ribbon','fas fa-bolt',      'fas fa-sun',      'fas fa-moon',
-    'fas fa-snowflake','fas fa-leaf',   'fas fa-heart',    'fas fa-star',
-    'fas fa-crown', 'fas fa-gem'
+    'fa-solid fa-heart', 'fa-solid fa-star',     'fa-solid fa-crown',    'fa-solid fa-gem',
+    'fa-solid fa-ribbon','fa-solid fa-bolt',      'fa-solid fa-sun',      'fa-solid fa-moon',
+    'fa-solid fa-snowflake','fa-solid fa-leaf',   'fa-solid fa-heart',    'fa-solid fa-star',
+    'fa-solid fa-crown', 'fa-solid fa-gem'
   ];
+  
   const iconColors = [
     '#FF1493','#FF69B4','#FFB6C1','#FF85C2',
     'white',  '#FFD6EB','#FF5FAE','#FFD700'
@@ -374,9 +395,9 @@
     setTimeout(tick, SPEED);
   }
 
-  /* ── Confetti burst of icons ── */
+  /* ── Confetti burst of icons (Updated to fa-solid) ── */
   function confettiBurst() {
-    const confIcons = ['fas fa-heart','fas fa-star','fas fa-crown','fas fa-gem','fas fa-ribbon'];
+    const confIcons = ['fa-solid fa-heart','fa-solid fa-star','fa-solid fa-crown','fa-solid fa-gem','fa-solid fa-ribbon'];
     const confColors = ['#FF1493','#FF69B4','#FFB6C1','#FF85C2','#FF5FAE','white','#FFD700'];
     const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
     for (let i = 0; i < 55; i++) {
@@ -395,9 +416,9 @@
     }
   }
 
-  /* ── Tag icons (cycling through 5 types) ── */
+  /* ── Tag icons (Updated to fa-solid) ── */
   const tagIcons = [
-    'fas fa-heart','fas fa-star','fas fa-gem','fas fa-crown','fas fa-ribbon'
+    'fa-solid fa-heart','fa-solid fa-star','fa-solid fa-gem','fa-solid fa-crown','fa-solid fa-ribbon'
   ];
 
   function revealCard() {
@@ -419,7 +440,7 @@
     tagGrid.innerHTML = '';
     finalCard.style.display = 'none';
     slideshow.style.display = 'flex';
-    adjText.innerHTML = '<i class="fas fa-heart init-icon"></i>';
+    adjText.innerHTML = '<i class="fa-solid fa-heart init-icon"></i>';
     counter.textContent = '';
     setTimeout(tick, 500);
   }
