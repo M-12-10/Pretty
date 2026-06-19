@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: 'Fredoka One', cursive;
+      background: linear-gradient(135deg, #ffd6eb 0%, #ff9ed4 40%, #ff5fae 70%, #ff85c2 100%);
+      background-size: 300% 300%;
+      animation: bgPulse 10s ease infinite;
+    }
+
+    @keyframes bgPulse {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ── Floating icon particles ── */
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(110vh) rotate(0deg);   opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.85; }
+      100% { transform: translateY(-15vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ── SLIDESHOW ── */
+    #slideshow {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .static-line {
+      font-size: clamp(1.05rem, 3.8vw, 2.1rem);
+      color: white;
+      text-shadow: 2px 2px 0 #c0227a, 4px 4px 0 rgba(0,0,0,0.1);
+      letter-spacing: 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .static-line i { font-size: 0.82em; opacity: 0.9; }
+
+    #adj-text {
+      font-size: clamp(2.6rem, 11vw, 6.8rem);
+      color: #FF1493;
+      text-shadow:
+        3px 3px 0 white,
+        6px 6px 0 rgba(255,105,180,0.4),
+        0 0 50px rgba(255,105,180,0.7);
+      letter-spacing: 3px;
+      min-height: clamp(85px, 13vw, 155px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 8px;
+      text-align: center;
+    }
+    #adj-text .init-icon { font-size: 0.55em; color: #FF69B4; opacity: 0.75; }
+    #adj-text.pop { animation: adjPop 0.115s ease-out; }
+
+    @keyframes adjPop {
+      0%   { opacity: 0; transform: scale(0.68) translateY(8px); filter: blur(4px); }
+      65%  { opacity: 1; transform: scale(1.07) translateY(-2px); filter: blur(0); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    #counter {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 3px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+    }
+
+    /* ── FINAL CARD ── */
+    #final-card {
+      display: none;
+      position: relative;
+      z-index: 10;
+      width: min(92vw, 900px);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: white;
+      border-radius: 36px;
+      padding: clamp(22px, 5vw, 54px);
+      border: 5px solid #FF69B4;
+      box-shadow:
+        0 0 0 10px rgba(255,105,180,0.14),
+        0 0 0 19px rgba(255,182,217,0.09),
+        0 28px 90px rgba(255,20,147,0.45);
+      text-align: center;
+      animation: cardIn 0.95s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    #final-card::-webkit-scrollbar       { width: 6px; }
+    #final-card::-webkit-scrollbar-track { background: #FFE4F0; border-radius: 4px; }
+    #final-card::-webkit-scrollbar-thumb { background: #FF69B4; border-radius: 4px; }
+
+    @keyframes cardIn {
+      0%   { opacity: 0; transform: scale(0.28) rotate(-12deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    .card-title {
+      font-size: clamp(1.8rem, 5vw, 3.4rem);
+      color: #FF1493;
+      text-shadow: 2px 2px 0 #FFB6D9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .card-title i { font-size: 0.75em; }
+
+    .card-subtitle {
+      font-size: clamp(0.9rem, 2.5vw, 1.35rem);
+      color: #FF69B4;
+      letter-spacing: 2px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      margin-top: 6px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .card-subtitle i { font-size: 0.85em; }
+
+    .divider {
+      border: none;
+      height: 3px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, transparent, #FF69B4, transparent);
+      width: 80%;
+      margin: 16px auto;
+    }
+
+    #tag-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .tag {
+      background: linear-gradient(135deg, #FF85C2 0%, #FF1493 100%);
+      color: white;
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: clamp(0.68rem, 1.8vw, 0.92rem);
+      letter-spacing: 1px;
+      box-shadow: 0 4px 14px rgba(255,20,147,0.3);
+      animation: tagIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tag i { font-size: 0.72em; opacity: 0.9; }
+
+    @keyframes tagIn {
+      0%   { opacity: 0; transform: scale(0) rotate(-8deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    .card-footer {
+      margin-top: 24px;
+      font-size: clamp(0.9rem, 2.3vw, 1.2rem);
+      color: #FF69B4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .card-footer i { color: #FF1493; }
+
+    .replay-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      background: linear-gradient(135deg, #FF69B4, #FF1493);
+      color: white;
+      border: none;
+      padding: 12px 36px;
+      border-radius: 50px;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(255,20,147,0.4);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .replay-btn:hover  { transform: translateY(-3px) scale(1.05); box-shadow: 0 12px 32px rgba(255,20,147,0.55); }
+    .replay-btn:active { transform: translateY(0) scale(0.97); }
+
+    /* ── Confetti icons ── */
+    .conf-dot {
+      position: fixed;
+      z-index: 200;
+      pointer-events: none;
+      animation: confFly 1.5s ease-out forwards;
+    }
+    @keyframes confFly {
+      0%   { opacity: 1; transform: translate(0,0) scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--tx),var(--ty)) scale(0.1) rotate(720deg); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ SLIDESHOW ═══════════ -->
+<div id="slideshow">
+
+  <svg width="128" height="122" viewBox="0 0 120 115" xmlns="http://www.w3.org/2000/svg"
+       style="margin-bottom:6px;filter:drop-shadow(0 6px 18px rgba(255,20,147,0.35))">
+    <ellipse cx="25" cy="27" rx="16" ry="16" fill="white" stroke="#FFB6C1" stroke-width="2.5"/>
+    <ellipse cx="95" cy="27" rx="16" ry="16" fill="white" stroke="#FFB6C1" stroke-width="2.5"/>
+    <ellipse cx="25" cy="27" rx="9"  ry="9"  fill="#FFB6C1" opacity="0.45"/>
+    <ellipse cx="95" cy="27" rx="9"  ry="9"  fill="#FFB6C1" opacity="0.45"/>
+    <ellipse cx="60" cy="72" rx="50" ry="43" fill="white"   stroke="#FFB6C1" stroke-width="2.5"/>
+    <ellipse cx="43" cy="68" rx="5.5" ry="7" fill="#111"/>
+    <ellipse cx="77" cy="68" rx="5.5" ry="7" fill="#111"/>
+    <circle  cx="45.5" cy="64.5" r="2.2" fill="white"/>
+    <circle  cx="79.5" cy="64.5" r="2.2" fill="white"/>
+    <ellipse cx="60" cy="79" rx="3.5" ry="2.5" fill="#FFD700"/>
+    <line x1="5"  y1="68" x2="49"  y2="73" stroke="#ccc" stroke-width="1.7" stroke-linecap="round"/>
+    <line x1="5"  y1="76" x2="49"  y2="77" stroke="#ccc" stroke-width="1.7" stroke-linecap="round"/>
+    <line x1="5"  y1="84" x2="49"  y2="81" stroke="#ccc" stroke-width="1.7" stroke-linecap="round"/>
+    <line x1="71" y1="73" x2="115" y2="68" stroke="#ccc" stroke-width="1.7" stroke-linecap="round"/>
+    <line x1="71" y1="77" x2="115" y2="76" stroke="#ccc" stroke-width="1.7" stroke-linecap="round"/>
+    <line x1="71" y1="81" x2="115" y2="84" stroke="#ccc" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M90,21 Q82,9 71,13 Q77,21 71,29 Q82,33 90,21 Z" fill="#FF1493"/>
+    <path d="M90,21 Q98,9 109,13 Q103,21 109,29 Q98,33 90,21 Z" fill="#FF1493"/>
+    <circle cx="90" cy="21" r="5.5" fill="#FF69B4"/>
+    <circle cx="90" cy="21" r="2.5" fill="white" opacity="0.5"/>
+  </svg>
+
+  <div class="static-line">
+    <i class="fas fa-star"></i> YOU ARE THE MOST <i class="fas fa-star"></i>
+  </div>
+  <div id="adj-text"><i class="fas fa-heart init-icon"></i></div>
+  <div id="counter"></div>
+  <div class="static-line">
+    GIRL IN THE WHOLE WIDE WORLD <i class="fas fa-heart"></i>
+  </div>
+</div>
+
+<!-- ═══════════ FINAL CARD ═══════════ -->
+<div id="final-card">
+
+  <svg width="96" height="92" viewBox="0 0 120 115" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:16px">
+    <ellipse cx="25" cy="27" rx="16" ry="16" fill="white" stroke="#FFB6C1" stroke-width="2.5"/>
+    <ellipse cx="95" cy="27" rx="16" ry="16" fill="white" stroke="#FFB6C1" stroke-width="2.5"/>
+    <ellipse cx="25" cy="27" rx="9"  ry="9"  fill="#FFB6C1" opacity="0.45"/>
+    <ellipse cx="95" cy="27" rx="9"  ry="9"  fill="#FFB6C1" opacity="0.45"/>
+    <ellipse cx="60" cy="72" rx="50" ry="43" fill="white"   stroke="#FFB6C1" stroke-width="2.5"/>
+    <ellipse cx="43" cy="68" rx="5.5" ry="7" fill="#111"/>
+    <ellipse cx="77" cy="68" rx="5.5" ry="7" fill="#111"/>
+    <circle  cx="45.5" cy="64.5" r="2.2" fill="white"/>
+    <circle  cx="79.5" cy="64.5" r="2.2" fill="white"/>
+    <ellipse cx="60" cy="79" rx="3.5" ry="2.5" fill="#FFD700"/>
+    <line x1="5"  y1="68" x2="49"  y2="73" stroke="#ccc" stroke-width="1.7" stroke-linecap="round"/>
+    <line x1="5"  y1="76" x2="49"  y2="77" stroke="#ccc" stroke-width="1.7" stroke-linecap="round"/>
+    <line x1="5"  y1="84" x2="49"  y2="81" stroke="#ccc" stroke-width="1.7" stroke-linecap="round"/>
+    <line x1="71" y1="73" x2="115" y2="68" stroke="#ccc" stroke-width="1.7" stroke-linecap="round"/>
+    <line x1="71" y1="77" x2="115" y2="76" stroke="#ccc" stroke-width="1.7" stroke-linecap="round"/>
+    <line x1="71" y1="81" x2="115" y2="84" stroke="#ccc" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M90,21 Q82,9 71,13 Q77,21 71,29 Q82,33 90,21 Z" fill="#FF1493"/>
+    <path d="M90,21 Q98,9 109,13 Q103,21 109,29 Q98,33 90,21 Z" fill="#FF1493"/>
+    <circle cx="90" cy="21" r="5.5" fill="#FF69B4"/>
+    <circle cx="90" cy="21" r="2.5" fill="white" opacity="0.5"/>
+  </svg>
+
+  <div class="card-title">
+    <i class="fas fa-crown"></i> YOU ARE THE MOST... <i class="fas fa-crown"></i>
+  </div>
+  <div class="card-subtitle">
+    <i class="fas fa-star"></i> GIRL IN THE WHOLE WIDE WORLD <i class="fas fa-star"></i>
+  </div>
+  <div class="divider"></div>
+  <div id="tag-grid"></div>
+  <div class="divider" style="margin-top:26px"></div>
+  <div class="card-footer">
+    <i class="fas fa-heart"></i> Every. Single. One. All of these are you. <i class="fas fa-heart"></i>
+  </div>
+  <button class="replay-btn" onclick="replay()">
+    <i class="fas fa-rotate-right"></i> WATCH AGAIN <i class="fas fa-rotate-right"></i>
+  </button>
+</div>
+
+<script>
+  const adjectives = [
+    "PRETTIEST",    "BEAUTIFUL",     "STUNNING",      "RADIANT",
+    "DAZZLING",     "GORGEOUS",      "ENCHANTING",    "CAPTIVATING",
+    "BREATHTAKING", "GLOWING",       "SPARKLING",     "MAGNIFICENT",
+    "WONDERFUL",    "EXQUISITE",     "LOVELY",        "ADORABLE",
+    "CHARMING",     "DELIGHTFUL",    "ANGELIC",       "DIVINE",
+    "MESMERIZING",  "GLAMOROUS",     "ALLURING",      "CELESTIAL",
+    "BRILLIANT",    "LUMINOUS",      "MAGICAL",       "ETHEREAL",
+    "GRACEFUL",     "ELEGANT",       "BEWITCHING",    "REMARKABLE",
+    "PHENOMENAL",   "SPECTACULAR",   "HEAVENLY",      "EXTRAORDINARY",
+    "INCOMPARABLE", "FLAWLESS",      "IRRESISTIBLE",  "FABULOUS",
+    "STRIKING",     "MAJESTIC",      "RESPLENDENT",   "SPLENDID",
+    "GLORIOUS",     "CHERISHED",     "TREASURED",     "PRECIOUS",
+    "PERFECT",      "ICONIC"
+  ];
+
+  /* ── Floating icon particles ── */
+  const iconClasses = [
+    'fas fa-heart', 'fas fa-star',     'fas fa-crown',    'fas fa-gem',
+    'fas fa-ribbon','fas fa-bolt',      'fas fa-sun',      'fas fa-moon',
+    'fas fa-snowflake','fas fa-leaf',   'fas fa-heart',    'fas fa-star',
+    'fas fa-crown', 'fas fa-gem'
+  ];
+  const iconColors = [
+    '#FF1493','#FF69B4','#FFB6C1','#FF85C2',
+    'white',  '#FFD6EB','#FF5FAE','#FFD700'
+  ];
+
+  for (let i = 0; i < 28; i++) {
+    const el = document.createElement('i');
+    el.className = 'particle ' + iconClasses[i % iconClasses.length];
+    el.style.color            = iconColors[i % iconColors.length];
+    el.style.left             = (Math.random() * 97) + 'vw';
+    el.style.fontSize         = (0.75 + Math.random() * 1.9) + 'rem';
+    el.style.animationDuration  = (5 + Math.random() * 7) + 's';
+    el.style.animationDelay   = (-Math.random() * 10) + 's';
+    document.body.appendChild(el);
+  }
+
+  const adjText   = document.getElementById('adj-text');
+  const counter   = document.getElementById('counter');
+  const slideshow = document.getElementById('slideshow');
+  const finalCard = document.getElementById('final-card');
+  const tagGrid   = document.getElementById('tag-grid');
+
+  let idx = 0;
+  const SPEED = 112; // ms per adjective
+
+  function tick() {
+    if (idx >= adjectives.length) { revealCard(); return; }
+    adjText.textContent = adjectives[idx];
+    adjText.classList.remove('pop');
+    void adjText.offsetWidth;
+    adjText.classList.add('pop');
+    counter.textContent = (idx + 1) + ' / ' + adjectives.length;
+    idx++;
+    setTimeout(tick, SPEED);
+  }
+
+  /* ── Confetti burst of icons ── */
+  function confettiBurst() {
+    const confIcons = ['fas fa-heart','fas fa-star','fas fa-crown','fas fa-gem','fas fa-ribbon'];
+    const confColors = ['#FF1493','#FF69B4','#FFB6C1','#FF85C2','#FF5FAE','white','#FFD700'];
+    const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+    for (let i = 0; i < 55; i++) {
+      const d = document.createElement('i');
+      d.className = 'conf-dot ' + confIcons[i % confIcons.length];
+      d.style.color    = confColors[i % confColors.length];
+      d.style.fontSize = (0.5 + Math.random() * 1) + 'rem';
+      d.style.left     = cx + 'px';
+      d.style.top      = cy + 'px';
+      const angle = Math.random() * 360;
+      const dist  = 120 + Math.random() * 360;
+      d.style.setProperty('--tx', Math.cos(angle * Math.PI / 180) * dist + 'px');
+      d.style.setProperty('--ty', Math.sin(angle * Math.PI / 180) * dist + 'px');
+      document.body.appendChild(d);
+      setTimeout(() => d.remove(), 1700);
+    }
+  }
+
+  /* ── Tag icons (cycling through 5 types) ── */
+  const tagIcons = [
+    'fas fa-heart','fas fa-star','fas fa-gem','fas fa-crown','fas fa-ribbon'
+  ];
+
+  function revealCard() {
+    slideshow.style.display = 'none';
+    finalCard.style.display = 'block';
+    confettiBurst();
+    tagGrid.innerHTML = '';
+    adjectives.forEach(function(adj, i) {
+      const tag = document.createElement('div');
+      tag.className = 'tag';
+      tag.innerHTML = '<i class="' + tagIcons[i % tagIcons.length] + '"></i>' + adj;
+      tag.style.animationDelay = (i * 0.046) + 's';
+      tagGrid.appendChild(tag);
+    });
+  }
+
+  function replay() {
+    idx = 0;
+    tagGrid.innerHTML = '';
+    finalCard.style.display = 'none';
+    slideshow.style.display = 'flex';
+    adjText.innerHTML = '<i class="fas fa-heart init-icon"></i>';
+    counter.textContent = '';
+    setTimeout(tick, 500);
+  }
+
+  setTimeout(tick, 900);
+</script>
+
+</body>
+</html>
